@@ -265,7 +265,27 @@ page-core-login-reconnect .core-login-site::before {
   max-width: 80%;
   height: 54px;
   margin: 8px auto 20px;
-  background: url('https://cdn.jsdelivr.net/gh/elmansour1/competence-online-mobile@v3/logo-competence-online-sombre.png') center / contain no-repeat;
+  background: url('https://cdn.jsdelivr.net/gh/elmansour1/competence-online-mobile@v4/logo-competence-online-sombre.png') center / contain no-repeat;
+}
+
+/* --------------------------------------------------------------------------
+   7b. LOGO DANS L'EN-TÊTE (onglets Tableau de bord / Accueil du site, Mes cours)
+   Si l'app n'affiche pas elle-même le logo, on masque le nom du site et on
+   affiche le logo complet (version texte blanc) à la place.
+   Si un jour l'app affiche son propre logo (.core-logo-container), cette
+   règle se désactive toute seule grâce à :has().
+   -------------------------------------------------------------------------- */
+page-core-mainmenu-home ion-header ion-title core-site-logo:not(:has(.core-logo-container)) .core-logo-sitename,
+page-core-courses-my ion-header ion-title core-site-logo:not(:has(.core-logo-container)) .core-logo-sitename {
+  display: none !important;
+}
+page-core-mainmenu-home ion-header ion-title core-site-logo:not(:has(.core-logo-container))::before,
+page-core-courses-my ion-header ion-title core-site-logo:not(:has(.core-logo-container))::before {
+  content: "";
+  display: block;
+  width: 175px;
+  height: 38px;
+  background: url('https://cdn.jsdelivr.net/gh/elmansour1/competence-online-mobile@v4/logo-competence-online-sombre.png') left center / contain no-repeat;
 }
 
 /* --------------------------------------------------------------------------
