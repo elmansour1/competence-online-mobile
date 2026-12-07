@@ -1,0 +1,164 @@
+/* ==========================================================================
+   COMPETENCE ONLINE — THÈME APP MOBILE MOODLE (remote theme)
+   À déclarer dans : Administration du site > Application mobile >
+   Apparence mobile > mobilecssurl
+   Reprend les tokens du CSS web (charte PADESCE + Bleu Nuit) :
+   - Bleu Nuit  #031145  (header, titres)
+   - Bleu       #0B98C5  (primaire, liens, onglets actifs)
+   - Vert       #51A243  (accent / succès / progression)
+   - Encre      #161616
+   - Fond       #FFFFFF / #F2F7FA
+   Après chaque modification : incrémenter ?v=N dans l'URL mobilecssurl.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+/* --------------------------------------------------------------------------
+   1. COULEURS DE MARQUE (thème clair)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Primaire = Bleu PADESCE */
+  --primary: #0B98C5;
+  --ion-color-primary-rgb: 11, 152, 197;
+  --primary-contrast: #FFFFFF;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --primary-shade: #0A86AD;
+  --primary-tint: #23A2CB;
+
+  /* Secondaire = Bleu Nuit */
+  --secondary: #031145;
+  --secondary-contrast: #FFFFFF;
+  --secondary-shade: #030F3D;
+  --secondary-tint: #1C2958;
+
+  /* Succès = Vert PADESCE */
+  --success: #51A243;
+  --success-contrast: #FFFFFF;
+  --success-shade: #3F8433;
+  --success-tint: #62AB56;
+
+  /* Fond et texte */
+  --background-color: #FFFFFF;
+  --ion-background-color-rgb: 255, 255, 255;
+  --text-color: #031145;
+  --ion-text-color-rgb: 3, 17, 69;
+  --subdued-text-color: #475467;
+  --core-link-color: #0B98C5;
+
+  /* Barre du haut = Bleu Nuit (comme le hero web) */
+  --core-header-toolbar-background: #031145;
+  --core-header-toolbar-color: #FFFFFF;
+  --core-header-toolbar-border-width: 0;
+  --core-header-toolbar-border-color: transparent;
+
+  /* Onglets du haut (pages cours, tableau de bord…) */
+  --core-tabs-background: #FFFFFF;
+  --core-tab-background: #FFFFFF;
+  --core-tab-color: #475467;
+  --core-tab-color-active: #031145;
+  --core-tab-border-color-active: #0B98C5;
+  --core-tab-font-weight-active: 700;
+
+  /* Barre d'onglets du bas */
+  --core-bottom-tabs-background: #FFFFFF;
+  --core-bottom-tabs-background-selected: #E8F6FB;
+  --core-bottom-tabs-color: #475467;
+  --core-bottom-tabs-color-selected: #0B98C5;
+  --core-bottom-tabs-badge-color: #51A243;
+  --core-bottom-tabs-badge-text-color: #FFFFFF;
+
+  /* Listes / séparateurs */
+  --ion-item-background: #FFFFFF;
+  --item-divider-background: #F2F7FA;
+  --item-divider-color: #031145;
+  --spacer-background: #F2F7FA;
+
+  /* Barre de progression des cours = vert */
+  --core-progressbar-color: #51A243;
+  --core-progressbar-text-color: #031145;
+  --core-progressbar-background: #D4ECD0;
+
+  /* Page de connexion = Bleu Nuit */
+  --core-login-background: #031145;
+  --core-login-text-color: #FFFFFF;
+  --core-login-input-background: #FFFFFF;
+  --core-login-input-color: #031145;
+
+  /* Messagerie */
+  --core-messages-message-mine-bg: #CBEBF6;
+  --core-messages-message-mine-activated-bg: #B5E2F2;
+  --core-messages-message-bg: #F2F7FA;
+  --core-messages-message-activated-bg: #E1EAF0;
+}
+
+/* --------------------------------------------------------------------------
+   2. TYPOGRAPHIE (Plus Jakarta Sans + Space Grotesk pour les titres)
+   Si la police ne se charge pas (hors ligne), l'app garde la police système.
+   -------------------------------------------------------------------------- */
+:root {
+  --ion-font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+body,
+ion-app {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+h1, h2, h3,
+ion-title,
+.core-course-title,
+core-format-text h1,
+core-format-text h2,
+core-format-text h3 {
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+
+/* --------------------------------------------------------------------------
+   3. BOUTONS — même logique que .cad-btn (angles 6px, graisse 600)
+   -------------------------------------------------------------------------- */
+ion-button {
+  --border-radius: 6px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+ion-button::part(native) {
+  border-radius: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   4. CARTES — rayon 12px, bordure fine, ombre douce (comme .cad-course-card)
+   -------------------------------------------------------------------------- */
+ion-card {
+  border-radius: 12px !important;
+  border: 1px solid rgba(10, 10, 15, 0.12);
+  box-shadow: 0 8px 22px rgba(3, 17, 69, 0.06) !important;
+}
+ion-card ion-card-title,
+ion-card h2 {
+  color: #031145;
+}
+
+/* --------------------------------------------------------------------------
+   5. MULTILANG — même règle que sur le web, au cas où le filtre multilang
+   n'est pas actif côté app (le filtre natif reste préférable).
+   -------------------------------------------------------------------------- */
+:root:not([lang^="en"]) .multilang[lang="en"],
+:root[lang^="fr"] .multilang[lang="en"] {
+  display: none !important;
+}
+:root[lang^="en"] .multilang[lang="fr"] {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. MODE SOMBRE — on garde la charte sur la barre et le primaire
+   -------------------------------------------------------------------------- */
+:root.dark {
+  --primary: #23A2CB;
+  --ion-color-primary-rgb: 35, 162, 203;
+  --core-header-toolbar-background: #031145;
+  --core-header-toolbar-color: #FFFFFF;
+  --core-link-color: #5CC3E3;
+  --core-login-background: #031145;
+}
